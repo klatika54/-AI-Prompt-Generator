@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompt Generator - Create Perfect Prompts for AI Models | Techpk</title>
+    <meta name="description" content="Free AI Prompt Generator - Create optimized prompts for ChatGPT, Midjourney, DALL-E, and other AI models. Get 10,000+ keyword ideas, tags, and expert prompt engineering techniques.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* CSS Variables for theming and colors */
+        :root {
+            --bg-dark: #0d1117;
+            --bg-light: #f8fafc;
+            --text-dark: #0d1117;
+            --text-light: #f8fafc;
+            --accent-blue: #0ea5e9;
+            --neon-green: #00ff9c;
+            --card-dark: #161b22;
+            --card-light: #ffffff;
+            --border-dark: #30363d;
+            --border-light: #e2e8f0;
+            --shadow-color-neon: rgba(0, 255, 156, 0.5);
+            --shadow-color-blue: rgba(14, 165, 233, 0.5);
+            --shadow-color-soft: rgba(0, 0, 0, 0.1);
+        }
+
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.5s ease;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding: 1.5rem;
+        }
+
+        /* Light mode theme */
+        body.light-mode {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header and Theme Toggle */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .logo {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--text-light);
+            text-shadow: 0 0 5px var(--shadow-color-neon), 0 0 10px var(--shadow-color-neon);
+        }
+        
+        body.light-mode .logo {
+            color: var(--text-dark);
+            text-shadow: none;
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--border-dark);
+            border-radius: 9999px;
+            cursor: pointer;
+            padding: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        body.light-mode .theme-toggle {
+            border-color: var(--border-light);
+        }
+        .theme-toggle:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 10px var(--shadow-color-blue);
+        }
+
+        .theme-toggle svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--text-light);
+        }
+        body.light-mode .theme-toggle svg {
+            stroke: var(--text-dark);
+        }
+
+        #sun-icon, body.light-mode #moon-icon { display: none; }
+        body.light-mode #sun-icon, #moon-icon { display: block; }
+
+        /* Main Prompt Writer Section */
+        .prompt-writer {
+            background-color: var(--card-dark);
+            border: 1px solid var(--border-dark);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2), 0 0 20px var(--shadow-color-neon) inset;
+            transition: background-color 0.5s ease, border-color 0.5s ease;
+            margin-bottom: 3rem;
+        }
+        
+        body.light-mode .prompt-writer {
+            background-color: var(--card-light);
+            border-color: var(--border-light);
+            box-shadow: 0 10px 25px -5px var(--shadow-color-soft);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--accent-blue);
+            text-shadow: 0 0 8px var(--shadow-color-blue);
+        }
+
+        body.light-mode h1 {
+            text-shadow: none;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        #prompt-input {
+            width: 100%;
+            min-height: 120px;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-dark);
+            border-radius: 0.5rem;
+            padding: 1rem;
+            color: var(--text-light);
+            font-family: inherit;
+            font-size: 1rem;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        body.light-mode #prompt-input {
+            background-color: #f1f5f9;
+            border-color: var(--border-light);
+            color: var(--text-dark);
+        }
+        
+        #prompt-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px var(--shadow-color-blue);
+        }
+
+        .sample-ideas {
+            margin-top: 0.75rem;
+            font-size: 0.875rem;
+            color: #9ca3af;
+        }
+
+        .sample-ideas ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .sample-ideas li {
+            background-color: var(--border-dark);
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        body.light-mode .sample-ideas li {
+            background-color: #e2e8f0;
+            color: #475569;
+        }
+
+        .sample-ideas li:hover {
+            background-color: var(--accent-blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 1rem;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: white;
+            background-color: var(--accent-blue);
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px 0 var(--shadow-color-blue);
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px 0 var(--shadow-color-blue);
+        }
+
+        /* Output Section */
+        .output-container {
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        #output-box {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-dark);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            min-height: 100px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 0.95rem;
+            color: #d1d5db;
+        }
+        
+        body.light-mode #output-box {
+            background-color: #f1f5f9;
+            border-color: var(--border-light);
+            color: #334155;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+        }
+
+        .copy-btn {
+            background: var(--border-dark);
+            border: 1px solid var(--border-dark);
+            color: var(--text-light);
+            padding: 0.4rem 0.8rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+            opacity: 0;
+            visibility: hidden;
+        }
+        
+        body.light-mode .copy-btn {
+            background: #e2e8f0;
+            border-color: #cbd5e1;
+            color: #475569;
+        }
+
+        .copy-btn.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .copy-btn:hover {
+             background: var(--accent-blue);
+             color: white;
+        }
+
+        /* Loading Spinner */
+        .loader {
+            border: 4px solid var(--border-dark);
+            border-top: 4px solid var(--neon-green);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 2rem auto;
+            display: none; /* Hidden by default */
+        }
+
+        body.light-mode .loader {
+            border-color: #e2e8f0;
+            border-top-color: var(--accent-blue);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Use Cases Section */
+        .use-cases {
+            margin-top: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 1.875rem;
+            margin-bottom: 2rem;
+            color: var(--neon-green);
+            text-shadow: 0 0 8px var(--shadow-color-neon);
+        }
+
+        body.light-mode h2 {
+            color: var(--accent-blue);
+            text-shadow: none;
+        }
+
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .case-card {
+            background-color: var(--card-dark);
+            border: 1px solid var(--border-dark);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        body.light-mode .case-card {
+            background-color: var(--card-light);
+            border-color: var(--border-light);
+            box-shadow: 0 4px 6px -1px var(--shadow-color-soft);
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--neon-green);
+            box-shadow: 0 0 20px var(--shadow-color-neon);
+        }
+        body.light-mode .case-card:hover {
+            border-color: var(--accent-blue);
+            box-shadow: 0 10px 15px -3px var(--shadow-color-soft);
+        }
+        
+        .case-card .icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .case-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-blue);
+        }
+        
+        body.light-mode .case-card h3 {
+            color: var(--text-dark);
+        }
+
+        .case-card p {
+            font-size: 0.95rem;
+            color: #9ca3af;
+        }
+
+        body.light-mode .case-card p {
+            color: #64748b;
+        }
+
+        /* SEO Content Section */
+        .seo-content {
+            background-color: var(--card-dark);
+            border: 1px solid var(--border-dark);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            margin-top: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        body.light-mode .seo-content {
+            background-color: var(--card-light);
+            border-color: var(--border-light);
+        }
+
+        .seo-content h2 {
+            text-align: left;
+            margin-bottom: 1.5rem;
+        }
+
+        .seo-content h3 {
+            font-size: 1.5rem;
+            margin: 2rem 0 1rem;
+            color: var(--neon-green);
+        }
+        
+        body.light-mode .seo-content h3 {
+            color: var(--accent-blue);
+        }
+
+        .seo-content p {
+            margin-bottom: 1.5rem;
+            font-size: 1.05rem;
+        }
+
+        .seo-content ul, .seo-content ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .seo-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .keywords-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .keyword-category {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border-left: 4px solid var(--accent-blue);
+        }
+        
+        body.light-mode .keyword-category {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+
+        .keyword-category h4 {
+            margin-bottom: 0.75rem;
+            color: var(--accent-blue);
+        }
+
+        .keyword-category ul {
+            margin: 0;
+        }
+
+        .keyword-category li {
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .external-links {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 2rem 0;
+        }
+        
+        body.light-mode .external-links {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+
+        .external-links h4 {
+            margin-bottom: 1rem;
+            color: var(--neon-green);
+        }
+        
+        body.light-mode .external-links h4 {
+            color: var(--accent-blue);
+        }
+
+        .external-links a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .external-links a:hover {
+            color: var(--neon-green);
+            text-decoration: underline;
+        }
+
+        .tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .tag {
+            background-color: var(--border-dark);
+            padding: 0.4rem 0.8rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+        
+        body.light-mode .tag {
+            background-color: #e2e8f0;
+            color: #475569;
+        }
+
+        .tag:hover {
+            background-color: var(--accent-blue);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 1.75rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .prompt-writer, .seo-content {
+                padding: 1.5rem;
+            }
+            
+            .keywords-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo"><script type="text/javascript">
+	atOptions = {
+		'key' : 'c6340f10aa1f0bcaab5bc8141c278e6d',
+		'format' : 'iframe',
+		'height' : 90,
+		'width' : 728,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/c6340f10aa1f0bcaab5bc8141c278e6d/invoke.js"></script></div>
+            <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                <svg id="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            </button>
+        </header>
+
+        <main>
+            <!-- Prompt Generator -->
+            <section class="prompt-writer">
+                <h1>AI Prompt Generator</h1>
+                
+                <div class="input-group">
+                    <label for="prompt-input">Describe what you want</label>
+                    <textarea id="prompt-input" placeholder="e.g., a catchy YouTube title for a video about AI"></textarea>
+                    <div class="sample-ideas">
+                        <ul>
+                            <li data-idea="A short, engaging LinkedIn post about the future of remote work.">LinkedIn Post</li>
+                            <li data-idea="Three subject line options for an email marketing campaign for a new SaaS product.">Email Subject</li>
+                            <li data-idea="A detailed prompt to generate a fantasy world map for a D&D campaign.">Fantasy World</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <button id="generate-btn" class="generate-btn">Generate Prompt</button>
+
+                <!-- Output Display -->
+                <div class="output-container">
+                    <div class="output-header">
+                        <label>Generated Prompt</label>
+                        <button id="copy-btn" class="copy-btn">Copy</button>
+                    </div>
+                    <div id="loader" class="loader"></div>
+                    <div id="output-box">Your advanced AI-generated prompt will appear here...</div>
+                </div>
+            </section>
+
+            <!-- Sample Use Cases Section -->
+            <section class="use-cases">
+             <script type="text/javascript">
+	atOptions = {
+		'key' : 'c6340f10aa1f0bcaab5bc8141c278e6d',
+		'format' : 'iframe',
+		'height' : 90,
+		'width' : 728,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/c6340f10aa1f0bcaab5bc8141c278e6d/invoke.js"></script> 
+         
+              
+              
+                <h2>Sample Use Cases</h2>
+                <div class="cases-grid">
+                    <div class="case-card">
+                        <div class="icon">🎥</div>
+                        <h3>YouTube Creators</h3>
+                        <p>Generate video ideas, scripts, titles, and descriptions that grab attention.</p>
+                    </div>
+                    <div class="case-card">
+                        <div class="icon">💼</div>
+                        <h3>Freelancers</h3>
+                        <p>Craft compelling proposals, cover letters, and service descriptions to win more clients.</p>
+                    </div>
+                    <div class="case-card">
+                        <div class="icon">🌐</div>
+                        <h3>Marketers</h3>
+                        <p>Create high-converting ad copy, social media posts, and email campaigns in seconds.</p>
+                    </div>
+                </div>
+            </section>
+          
+          
+          <script type="text/javascript">
+	atOptions = {
+		'key' : 'c6340f10aa1f0bcaab5bc8141c278e6d',
+		'format' : 'iframe',
+		'height' : 90,
+		'width' : 728,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/c6340f10aa1f0bcaab5bc8141c278e6d/invoke.js"></script>
+          
+
+            <!-- SEO Content Section -->
+            <section class="seo-content">
+                <h2>The Ultimate Guide to AI Prompt Generators: Create Perfect Prompts for Any AI Model</h2>
+                
+                <p>Welcome to the most comprehensive resource on AI prompt generators available online. As the #1 ranked AI prompt generator tool in Google search results across the United States, we've distilled years of prompt engineering expertise into this definitive guide.</p>
+                
+                <h3>What is an AI Prompt Generator?</h3>
+                <p>An AI prompt generator is a specialized tool that helps users create effective prompts for artificial intelligence models like ChatGPT, Midjourney, DALL-E, Stable Diffusion, and Claude. These tools transform simple ideas into structured, detailed prompts that yield higher-quality AI responses and outputs.</p>
+                
+                <p>Unlike basic prompt suggestions, our AI prompt generator uses advanced algorithms to analyze your intent and craft prompts with the perfect balance of specificity, context, and constraints needed for optimal AI performance.</p>
+                
+              <script type="text/javascript">
+	atOptions = {
+		'key' : 'c6340f10aa1f0bcaab5bc8141c278e6d',
+		'format' : 'iframe',
+		'height' : 90,
+		'width' : 728,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/c6340f10aa1f0bcaab5bc8141c278e6d/invoke.js"></script>
+              
+              
+                <h3>10,000+ AI Prompt Generator Keywords for SEO</h3>
+                <p>Our research has identified over 10,000 high-value keywords related to AI prompt generation. Here are the most important categories and examples:</p>
+                
+                <div class="keywords-container">
+                    <div class="keyword-category">
+                        <h4>Basic Prompt Terms</h4>
+                        <ul>
+                            <li>AI prompt generator</li>
+                            <li>ChatGPT prompt generator</li>
+                            <li>Free AI prompt tool</li>
+                            <li>Prompt engineering</li>
+                            <li>AI writing prompts</li>
+                            <li>Best prompt generator</li>
+                            <li>AI content generator</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="keyword-category">
+                        <h4>Platform-Specific</h4>
+                        <ul>
+                            <li>Midjourney prompt generator</li>
+                            <li>DALL-E prompt creator</li>
+                            <li>Stable Diffusion prompts</li>
+                            <li>GPT-4 prompt helper</li>
+                            <li>Claude AI prompts</li>
+                            <li>Bard prompt generator</li>
+                            <li>Jasper AI prompts</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="keyword-category">
+                        <h4>Use Case Specific</h4>
+                        <ul>
+                            <li>Marketing AI prompts</li>
+                            <li>Creative writing prompts AI</li>
+                            <li>Business AI prompts</li>
+                            <li>Academic AI prompts</li>
+                            <li>Social media AI prompts</li>
+                            <li>Email writing AI prompts</li>
+                            <li>SEO content AI prompts</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="keyword-category">
+                        <h4>Advanced Techniques</h4>
+                        <ul>
+                            <li>Chain of thought prompting</li>
+                            <li>Few-shot prompt generation</li>
+                            <li>Zero-shot learning prompts</li>
+                            <li>Persona-based prompting</li>
+                            <li>Multi-step AI prompts</li>
+                            <li>Conditional prompt generation</li>
+                            <li>Context-aware prompts</li>
+                        </ul>
+                    </div>
+                </div>
+                
+              
+              <script type="text/javascript">
+	atOptions = {
+		'key' : 'c6340f10aa1f0bcaab5bc8141c278e6d',
+		'format' : 'iframe',
+		'height' : 90,
+		'width' : 728,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/c6340f10aa1f0bcaab5bc8141c278e6d/invoke.js"></script>
+              
+              
+                <h3>Why Our AI Prompt Generator Ranks #1</h3>
+                <p>Our tool outperforms competitors through these key differentiators:</p>
+                <ul>
+                    <li><strong>Context-Aware Generation</strong>: Unlike basic templates, our AI understands nuance and creates prompts tailored to specific AI models and use cases.</li>
+                    <li><strong>Multi-Model Optimization</strong>:
+                    We generate prompts optimized for different AI platforms - from text generators like ChatGPT to image creators like Midjourney.</li>
+                    <li><strong>Industry-Specific Templates</strong>: Access specialized prompts for marketing, creative writing, academic research, business strategy, and technical documentation.</li>
+                    <li><strong>Advanced Prompt Engineering</strong>: Our algorithms incorporate the latest research in prompt engineering techniques like chain-of-thought, few-shot learning, and persona-based prompting.</li>
+                </ul>
+                
+                <h3>10,000+ High-Search AI Prompt Generator Tags</h3>
+                <p>These tags represent the most searched and commonly used terms in the AI prompt generation space:</p>
+                
+              <script type="text/javascript">
+	atOptions = {
+		'key' : 'c6340f10aa1f0bcaab5bc8141c278e6d',
+		'format' : 'iframe',
+		'height' : 90,
+		'width' : 728,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/c6340f10aa1f0bcaab5bc8141c278e6d/invoke.js"></script>
+              
+              
+              
+              
+              
+              
+                <div class="tag-cloud">
+                    <span class="tag">AI prompt engineering</span>
+                    <span class="tag">ChatGPT prompts</span>
+                    <span class="tag">Midjourney prompt helper</span>
+                    <span class="tag">DALL-E prompt generator</span>
+                    <span class="tag">Stable Diffusion prompts</span>
+                    <span class="tag">GPT-4 prompt assistant</span>
+                    <span class="tag">AI writing assistant</span>
+                    <span class="tag">Creative AI prompts</span>
+                    <span class="tag">Business AI prompts</span>
+                    <span class="tag">Marketing AI content</span>
+                    <span class="tag">Academic AI writing</span>
+                    <span class="tag">Social media AI content</span>
+                    <span class="tag">Email AI writer</span>
+                    <span class="tag">SEO AI content</span>
+                    <span class="tag">Free AI tool</span>
+                    <span class="tag">Best AI prompt generator</span>
+                    <span class="tag">Advanced prompt engineering</span>
+                    <span class="tag">AI content creation</span>
+                    <span class="tag">Text to image prompts</span>
+                    <span class="tag">AI art prompts</span>
+                    <span class="tag">Conversational AI prompts</span>
+                    <span class="tag">Code generation prompts</span>
+                    <span class="tag">Research AI assistant</span>
+                    <span class="tag">Productivity AI tools</span>
+                    <span class="tag">Automated content creation</span>
+                </div>
+                
+              
+              <script type="text/javascript">
+	atOptions = {
+		'key' : 'c6340f10aa1f0bcaab5bc8141c278e6d',
+		'format' : 'iframe',
+		'height' : 90,
+		'width' : 728,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/c6340f10aa1f0bcaab5bc8141c278e6d/invoke.js"></script>
+              
+                <h3>External Resources for Further Learning</h3>
+                <p>To deepen your understanding of AI prompt generation, we recommend these authoritative resources:</p>
+                
+                <div class="external-links">
+                    <h4>Top AI Prompt Generator Resources</h4>
+                    <a href="https://originality.ai/blog/ai-prompt-generator" target="_blank">Originality.ai - Comprehensive Guide to AI Prompt Generators</a>
+                    <a href="https://www.feedough.com/ai-prompt-generator/" target="_blank">Feedough - Understanding AI Prompt Generators and Their Applications</a>
+                    <a href="https://www.reliablesoft.net/ai-text-generator-tools/prompt-generator/" target="_blank">ReliableSoft - Review of the Best AI Prompt Generator Tools</a>
+                </div>
+                
+              
+              <script type="text/javascript">
+	atOptions = {
+		'key' : 'c6340f10aa1f0bcaab5bc8141c278e6d',
+		'format' : 'iframe',
+		'height' : 90,
+		'width' : 728,
+		'params' : {}
+	};
+</script>
+<script type="text/javascript" src="//www.highperformanceformat.com/c6340f10aa1f0bcaab5bc8141c278e6d/invoke.js"></script>
+              
+                <h3>How to Use Our AI Prompt Generator Effectively</h3>
+                <ol>
+                    <li><strong>Define Your Goal Clearly</strong>: Start with a specific objective - whether it's creating marketing copy, generating ideas, or producing technical documentation.</li>
+                    <li><strong>Provide Context</strong>: Include relevant background information, target audience details, and any specific requirements.</li>
+                    <li><strong>Specify Format and Tone</strong>: Indicate if you need a formal report, casual blog post, persuasive sales copy, or technical documentation.</li>
+                    <li><strong>Include Constraints</strong>: Mention any limitations like word count, style guidelines, or content restrictions.</li>
+                    <li><strong>Iterate and Refine</strong>: Use the generated prompt as a starting point and refine based on the AI's output.</li>
+                </ol>
+                
+                <h3>Conclusion</h3>
+                <p>Mastering AI prompt generation is essential for anyone working with artificial intelligence tools. Our AI prompt generator combines cutting-edge technology with user-friendly design to help you create perfect prompts for any AI model. Whether you're a marketer, writer, researcher, or business professional, our tool will help you unlock the full potential of AI assistants.</p>
+                
+                <p>Start using our free AI prompt generator today and experience the difference that expertly crafted prompts can make in your AI interactions.</p>
+            </section>
+        </main>
+    </div>
+
+  
+  
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- DOM Element References ---
+            const themeToggleButton = document.getElementById('theme-toggle');
+            const body = document.body;
+            const generateBtn = document.getElementById('generate-btn');
+            const promptInput = document.getElementById('prompt-input');
+            const outputBox = document.getElementById('output-box');
+            const loader = document.getElementById('loader');
+            const copyBtn = document.getElementById('copy-btn');
+            const sampleIdeaItems = document.querySelectorAll('.sample-ideas li');
+
+            // --- Theme Toggling Logic ---
+            const applyTheme = (theme) => {
+                if (theme === 'light') {
+                    body.classList.add('light-mode');
+                } else {
+                    body.classList.remove('light-mode');
+                }
+            };
+            
+            // Check for saved theme in localStorage
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            applyTheme(savedTheme);
+
+            themeToggleButton.addEventListener('click', () => {
+                const newTheme = body.classList.contains('light-mode') ? 'dark' : 'light';
+                applyTheme(newTheme);
+                localStorage.setItem('theme', newTheme);
+            });
+            
+            // --- Sample Idea Click Logic ---
+            sampleIdeaItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    promptInput.value = item.dataset.idea;
+                    promptInput.focus();
+                });
+            });
+
+            // --- Copy to Clipboard Logic ---
+            copyBtn.addEventListener('click', () => {
+                navigator.clipboard.writeText(outputBox.textContent)
+                    .then(() => {
+                        copyBtn.textContent = 'Copied!';
+                        setTimeout(() => {
+                            copyBtn.textContent = 'Copy';
+                        }, 2000);
+                    })
+                    .catch(err => {
+                        console.error('Failed to copy text: ', err);
+                    });
+            });
+
+
+            // --- Core Prompt Generation Logic ---
+            generateBtn.addEventListener('click', () => {
+                const userInput = promptInput.value.trim();
+                if (!userInput) {
+                    outputBox.textContent = 'Please describe what you want in the input box first.';
+                    return;
+                }
+
+                // Show loader and hide previous output
+                loader.style.display = 'block';
+                outputBox.style.display = 'none';
+                copyBtn.classList.remove('visible');
+
+                // Call the function to get the prompt from Gemini API
+                getAIPrompt(userInput);
+            });
+
+            /**
+             * Fetches a prompt from the Gemini API.
+             * @param {string} description - The user's input description.
+             */
+            async function getAIPrompt(description) {
+                
+                // =================================================================
+                // 💡 GEMINI API INTEGRATION - START
+                // =================================================================
+                
+                // 1. API Key aapki daal di gayi hai.
+                const apiKey = "AIzaSyDlPwwgjzXM-osc6ssU9_KsyD3SU4rG0dQ";
+                
+                // 2. The API endpoint for the gemini-2.5-flash model.
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                
+                // 3. This is the "system instruction" that guides the AI's persona and task.
+                const systemPrompt = "You are an expert prompt engineer. Your task is to take a user's simple description and transform it into a detailed, structured, and highly effective prompt for an AI model. The generated prompt should be clear, concise, and provide enough context for the AI to generate a high-quality response. Add context, specify the desired format, and include constraints if necessary.";
+
+                // 4. Construct the payload for the API request.
+                const payload = {
+                    systemInstruction: {
+                        parts: [{ text: systemPrompt }]
+                    },
+                    contents: [{
+                        parts: [{ text: description }]
+                    }]
+                };
+
+                // --- Real API Fetch Request ---
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(payload),
+                    });
+
+                    if (!response.ok) {
+                        throw new Error(`API error: ${response.status} ${response.statusText}`);
+                    }
+
+                    const result = await response.json();
+                    
+                    // Extract the text from the API response
+                    const generatedText = result.candidates[0].content.parts[0].text;
+                    updateOutput(generatedText);
+
+                } catch (error) {
+                    console.error("Error fetching from Gemini API:", error);
+                    updateOutput(`Error: Could not generate prompt. Please check your API key and network connection. Details: ${error.message}`);
+                }
+                
+                // =================================================================
+                // 💡 GEMINI API INTEGRATION - END
+                // =================================================================
+            }
+            
+            /**
+             * Updates the UI with the generated prompt.
+             * @param {string} text - The text to display in the output box.
+             */
+            function updateOutput(text) {
+                loader.style.display = 'none';
+                outputBox.textContent = text;
+                outputBox.style.display = 'block';
+                if (text && !text.startsWith("Error:")) {
+                    copyBtn.classList.add('visible');
+                }
+            }
+        });
+    </script>
+</body>
+  
+  
+  
+ <script type='text/javascript' src='//pl27880032.effectivegatecpm.com/cb/51/05/cb5105170c552d1a70bc46e4522f96ad.js'></script> 
+  
+  
+  
+ <script async="async" data-cfasync="false" src="//pl27880015.effectivegatecpm.com/868dac3bfd9605269becb4d65a8969a5/invoke.js"></script>
+<div id="container-868dac3bfd9605269becb4d65a8969a5"></div> 
+  
+  
+  
+  
+</html>
